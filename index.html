@@ -1,0 +1,1346 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>شرکت بیمه آرمان | خدمات بیمه‌ای جامع</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@9/swiper-bundle.min.css" />
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Vazirmatn:wght@100;300;400;500;700;900&display=swap');
+        
+        :root {
+            --primary-color: #2563eb;
+            --primary-dark: #1e40af;
+            --secondary-color: #f59e0b;
+            --light-blue: #dbeafe;
+        }
+        
+        body {
+            font-family: 'Vazirmatn', sans-serif;
+            background-color: #f8fafc;
+            scroll-behavior: smooth;
+        }
+        
+        .hero-gradient {
+            background: linear-gradient(135deg, var(--primary-color) 0%, var(--primary-dark) 100%);
+        }
+        
+        .card-hover:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+        }
+        
+        .animated-underline {
+            position: relative;
+        }
+        
+        .animated-underline::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: -2px;
+            right: 0;
+            background-color: var(--primary-color);
+            transition: width 0.3s ease;
+        }
+        
+        .animated-underline:hover::after {
+            width: 100%;
+        }
+        
+        .floating {
+            animation: floating 3s ease-in-out infinite;
+        }
+        
+        @keyframes floating {
+            0% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+            100% { transform: translateY(0px); }
+        }
+        
+        .chatbot-toggle {
+            position: fixed;
+            bottom: 30px;
+            left: 30px;
+            z-index: 1000;
+        }
+        
+        .chatbot-container {
+            position: fixed;
+            bottom: 90px;
+            left: 30px;
+            width: 350px;
+            height: 500px;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+            z-index: 1000;
+            transform: scale(0);
+            transform-origin: bottom left;
+            transition: transform 0.3s ease;
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .chatbot-container.active {
+            transform: scale(1);
+        }
+        
+        .mobile-menu {
+            position: fixed;
+            top: 0;
+            right: -100%;
+            width: 80%;
+            height: 100vh;
+            background: white;
+            box-shadow: -5px 0 15px rgba(0,0,0,0.1);
+            transition: right 0.3s ease;
+            z-index: 999;
+            padding: 20px;
+            overflow-y: auto;
+        }
+        
+        .mobile-menu.active {
+            right: 0;
+        }
+        
+        .mobile-menu-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.5);
+            z-index: 998;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s ease;
+        }
+        
+        .mobile-menu-overlay.active {
+            opacity: 1;
+            visibility: visible;
+        }
+        
+        .testimonial-card {
+            background: white;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+            transition: all 0.3s ease;
+        }
+        
+        .testimonial-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+        }
+        
+        .swiper-pagination-bullet {
+            background: #ccc !important;
+            opacity: 1 !important;
+        }
+        
+        .swiper-pagination-bullet-active {
+            background: var(--primary-color) !important;
+        }
+        
+        .back-to-top {
+            position: fixed;
+            bottom: 90px;
+            right: 30px;
+            width: 50px;
+            height: 50px;
+            background: var(--primary-color);
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            z-index: 99;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s ease;
+        }
+        
+        .back-to-top.active {
+            opacity: 1;
+            visibility: visible;
+        }
+        
+        .back-to-top:hover {
+            background: var(--primary-dark);
+        }
+        
+        .insurance-badge {
+            position: absolute;
+            top: 10px;
+            left: 10px;
+            background: var(--secondary-color);
+            color: #1e3a8a;
+            padding: 5px 10px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: bold;
+        }
+        
+        .dropdown-menu {
+            position: absolute;
+            top: 100%;
+            right: 0;
+            background: white;
+            min-width: 200px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            border-radius: 8px;
+            opacity: 0;
+            visibility: hidden;
+            transform: translateY(10px);
+            transition: all 0.3s ease;
+            z-index: 100;
+        }
+        
+        .dropdown:hover .dropdown-menu {
+            opacity: 1;
+            visibility: visible;
+            transform: translateY(0);
+        }
+        
+        .has-submenu::after {
+            content: '\f107';
+            font-family: 'Font Awesome 6 Free';
+            font-weight: 900;
+            margin-right: 5px;
+        }
+        
+        .has-submenu:hover::after {
+            content: '\f106';
+        }
+        
+        .loading-spinner {
+            display: inline-block;
+            width: 20px;
+            height: 20px;
+            border: 3px solid rgba(255,255,255,0.3);
+            border-radius: 50%;
+            border-top-color: white;
+            animation: spin 1s ease-in-out infinite;
+        }
+        
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+        
+        .chat-messages {
+            flex: 1;
+            overflow-y: auto;
+            padding: 15px;
+            background: #f9fafb;
+        }
+        
+        .chat-input-container {
+            padding: 15px;
+            border-top: 1px solid #e5e7eb;
+            background: white;
+        }
+        
+        .bot-message {
+            background: var(--light-blue);
+            color: var(--primary-dark);
+            border-radius: 18px 18px 18px 0;
+            max-width: 80%;
+            margin-right: auto;
+            margin-bottom: 10px;
+            padding: 10px 15px;
+        }
+        
+        .user-message {
+            background: var(--primary-color);
+            color: white;
+            border-radius: 18px 18px 0 18px;
+            max-width: 80%;
+            margin-left: auto;
+            margin-bottom: 10px;
+            padding: 10px 15px;
+        }
+        
+        .quick-reply-btn {
+            background: white;
+            border: 1px solid var(--light-blue);
+            color: var(--primary-color);
+            border-radius: 20px;
+            padding: 5px 10px;
+            margin: 3px;
+            font-size: 13px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .quick-reply-btn:hover {
+            background: var(--light-blue);
+        }
+        
+        .quick-replies-container {
+            display: flex;
+            flex-wrap: wrap;
+            margin-top: 10px;
+        }
+        
+        .form-input {
+            transition: all 0.3s ease;
+        }
+        
+        .form-input:focus {
+            box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.3);
+        }
+        
+        .tab-content {
+            display: none;
+        }
+        
+        .tab-content.active {
+            display: block;
+            animation: fadeIn 0.5s ease;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        
+        .tab-button.active {
+            background: var(--primary-dark);
+        }
+    </style>
+</head>
+<body>
+    <!-- نوار بالای صفحه -->
+    <div class="bg-blue-900 text-white py-2 px-4 text-sm">
+        <div class="container mx-auto flex justify-between items-center">
+            <div class="flex space-x-4 space-x-reverse">
+                <a href="tel:02191000000" class="hover:text-blue-200 transition"><i class="fas fa-phone-alt ml-1"></i> 021-91000000</a>
+                <a href="mailto:info@arman-insurance.com" class="hover:text-blue-200 transition"><i class="fas fa-envelope ml-1"></i> info@arman-insurance.com</a>
+            </div>
+            <div class="flex space-x-4 space-x-reverse">
+                <a href="#" class="hover:text-blue-200 transition"><i class="fab fa-instagram"></i></a>
+                <a href="#" class="hover:text-blue-200 transition"><i class="fab fa-telegram"></i></a>
+                <a href="#" class="hover:text-blue-200 transition"><i class="fab fa-linkedin"></i></a>
+            </div>
+        </div>
+    </div>
+    
+    <!-- هدر اصلی -->
+    <header class="bg-white shadow-sm sticky top-0 z-50">
+        <div class="container mx-auto px-4 py-4 flex justify-between items-center">
+            <div class="flex items-center">
+                <img src="img/logo.png" alt="لوگو بیمه آرمان" class="h-12" style="border-radius: 5px">
+                <h1 class="text-xl font-bold text-blue-900 mr-2">بیمه آرمان</h1>
+            </div>
+            
+            <nav class="hidden md:flex space-x-8 space-x-reverse">
+                <a href="#" class="text-blue-900 font-medium animated-underline">صفحه اصلی</a>
+                
+                <div class="dropdown relative">
+                    <button class="text-gray-600 hover:text-blue-900 font-medium animated-underline has-submenu flex items-center">
+                        خدمات بیمه
+                    </button>
+                    <div class="dropdown-menu p-2">
+                        <a href="#" class="block px-4 py-2 text-gray-700 hover:bg-blue-50 rounded-md">بیمه شخص ثالث</a>
+                        <a href="#" class="block px-4 py-2 text-gray-700 hover:bg-blue-50 rounded-md">بیمه بدنه</a>
+                        <a href="#" class="block px-4 py-2 text-gray-700 hover:bg-blue-50 rounded-md">بیمه عمر</a>
+                        <a href="#" class="block px-4 py-2 text-gray-700 hover:bg-blue-50 rounded-md">بیمه درمان</a>
+                        <a href="#" class="block px-4 py-2 text-gray-700 hover:bg-blue-50 rounded-md">بیمه مسکن</a>
+                    </div>
+                </div>
+                
+                <a href="#" class="text-gray-600 hover:text-blue-900 font-medium animated-underline">محاسبه گر آنلاین</a>
+                <a href="#" class="text-gray-600 hover:text-blue-900 font-medium animated-underline">مقالات</a>
+                <a href="#" class="text-gray-600 hover:text-blue-900 font-medium animated-underline">درباره ما</a>
+                <a href="#" class="text-gray-600 hover:text-blue-900 font-medium animated-underline">تماس با ما</a>
+            </nav>
+            
+            <div class="flex items-center space-x-3 space-x-reverse">
+                <a href="#" class="bg-blue-600 hover:bg-blue-700 text-white px-4 py-2 rounded-lg font-medium transition duration-300 hidden md:block">ورود / ثبت نام</a>
+                <button id="mobileMenuButton" class="md:hidden text-gray-600">
+                    <i class="fas fa-bars text-xl"></i>
+                </button>
+            </div>
+        </div>
+    </header>
+    
+    <!-- منوی موبایل -->
+    <div id="mobileMenuOverlay" class="mobile-menu-overlay"></div>
+    <div id="mobileMenu" class="mobile-menu">
+        <div class="flex justify-between items-center mb-8">
+            <div class="flex items-center">
+                <img src="https://via.placeholder.com/40x40" alt="لوگو بیمه آرمان" class="h-10">
+                <h1 class="text-lg font-bold text-blue-900 mr-2">بیمه آرمان</h1>
+            </div>
+            <button id="closeMobileMenu" class="text-gray-600">
+                <i class="fas fa-times text-xl"></i>
+            </button>
+        </div>
+        
+        <nav class="space-y-4">
+            <a href="#" class="block py-2 text-blue-900 font-medium border-b border-gray-100">صفحه اصلی</a>
+            
+            <div class="accordion">
+                <button class="accordion-button w-full flex justify-between items-center py-2 text-gray-600 font-medium border-b border-gray-100">
+                    خدمات بیمه
+                    <i class="fas fa-chevron-down text-sm transition-transform duration-300"></i>
+                </button>
+                <div class="accordion-content hidden pl-4">
+                    <a href="#" class="block py-2 text-gray-600">بیمه شخص ثالث</a>
+                    <a href="#" class="block py-2 text-gray-600">بیمه بدنه</a>
+                    <a href="#" class="block py-2 text-gray-600">بیمه عمر</a>
+                    <a href="#" class="block py-2 text-gray-600">بیمه درمان</a>
+                    <a href="#" class="block py-2 text-gray-600">بیمه مسکن</a>
+                </div>
+            </div>
+            
+            <a href="#" class="block py-2 text-gray-600 font-medium border-b border-gray-100">محاسبه گر آنلاین</a>
+            <a href="#" class="block py-2 text-gray-600 font-medium border-b border-gray-100">مقالات</a>
+            <a href="#" class="block py-2 text-gray-600 font-medium border-b border-gray-100">درباره ما</a>
+            <a href="#" class="block py-2 text-gray-600 font-medium border-b border-gray-100">تماس با ما</a>
+            <a href="#" class="block py-2 text-gray-600 font-medium border-b border-gray-100">ورود / ثبت نام</a>
+        </nav>
+        
+        <div class="mt-8 pt-4 border-t border-gray-200">
+            <div class="flex space-x-4 space-x-reverse justify-center">
+                <a href="#" class="text-blue-900"><i class="fab fa-instagram text-xl"></i></a>
+                <a href="#" class="text-blue-900"><i class="fab fa-telegram text-xl"></i></a>
+                <a href="#" class="text-blue-900"><i class="fab fa-linkedin text-xl"></i></a>
+            </div>
+        </div>
+    </div>
+    
+    <!-- بخش هیرو -->
+    <section class="hero-gradient text-white py-20">
+        <div class="container mx-auto px-4 flex flex-col md:flex-row items-center">
+            <div class="md:w-1/2 mb-10 md:mb-0">
+                <h2 class="text-4xl font-bold mb-4">بیمه زندگی بهتر با آرمان</h2>
+                <p class="text-xl mb-8">با بیش از 30 سال تجربه در صنعت بیمه، ما بهترین پوشش‌های بیمه‌ای را با مناسب‌ترین قیمت به شما ارائه می‌دهیم.</p>
+                <div class="flex flex-col sm:flex-row space-y-3 sm:space-y-0 sm:space-x-3 sm:space-x-reverse">
+                    <a href="#" class="bg-white text-blue-900 hover:bg-gray-100 px-6 py-3 rounded-lg font-bold text-center transition duration-300">درخواست مشاوره رایگان</a>
+                    <a href="#" class="bg-transparent border-2 border-white hover:bg-white hover:text-blue-900 px-6 py-3 rounded-lg font-bold text-center transition duration-300">محاسبه آنلاین حق بیمه</a>
+                </div>
+                
+                <div class="mt-8 flex items-center">
+                    <div class="flex -space-x-2">
+                        <img src="img/logo.png" alt="مشتری" class="w-10 h-10 rounded-full border-2 border-white">
+                        <img src="img/logo.png" alt="مشتری" class="w-10 h-10 rounded-full border-2 border-white">
+                        <img src="img/logo.png" alt="مشتری" class="w-10 h-10 rounded-full border-2 border-white">
+                    </div>
+                    <div class="mr-3">
+                        <div class="flex items-center">
+                            <i class="fas fa-star text-yellow-400"></i>
+                            <i class="fas fa-star text-yellow-400"></i>
+                            <i class="fas fa-star text-yellow-400"></i>
+                        </div>
+                        <p class="text-sm">بیش از <span class="font-bold">14 +</span> مشتری راضی</p>
+                    </div>
+                </div>
+            </div>
+            <div class="md:w-1/2 relative">
+                <img src="img/poster 2.png" alt="خانواده تحت پوشش بیمه" class="rounded-lg shadow-xl floating mx-auto">
+                <div class="absolute -bottom-5 -right-5 bg-yellow-400 text-blue-900 px-4 py-2 rounded-lg shadow-lg">
+                    <span class="font-bold">30% تخفیف</span> برای بیمه جدید
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- بخش برندهای همکار -->
+    <div class="py-8 bg-gray-50">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-6">
+                <p class="text-gray-500">همکاری با معتبرترین شرکت‌های بیمه</p>
+            </div>
+            <div class="swiper brandsSwiper">
+                <div class="swiper-wrapper">
+                    <div class="swiper-slide flex justify-center">
+                        <img src="img/poster.png" alt="برند بیمه" class="h-12 object-contain opacity-70 hover:opacity-100 transition">
+                    </div>
+                    <div class="swiper-slide flex justify-center">
+                        <img src="img/poster.png" alt="برند بیمه" class="h-12 object-contain opacity-70 hover:opacity-100 transition">
+                    </div>
+                    <div class="swiper-slide flex justify-center">
+                        <img src="img/poster.png" alt="برند بیمه" class="h-12 object-contain opacity-70 hover:opacity-100 transition">
+                    </div>
+                    <div class="swiper-slide flex justify-center">
+                        <img src="img/poster.png" alt="برند بیمه" class="h-12 object-contain opacity-70 hover:opacity-100 transition">
+                    </div>
+                    <div class="swiper-slide flex justify-center">
+                        <img src="img/poster.png" alt="برند بیمه" class="h-12 object-contain opacity-70 hover:opacity-100 transition">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- بخش خدمات بیمه -->
+    <section class="py-16 bg-white" id="services">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-12">
+                <h2 class="text-3xl font-bold text-blue-900 mb-4">خدمات بیمه‌ای ما</h2>
+                <p class="text-gray-600 max-w-2xl mx-auto">ما طیف گسترده‌ای از خدمات بیمه‌ای را ارائه می‌دهیم تا تمام نیازهای شما را پوشش دهیم</p>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- کارت بیمه شخصی -->
+                <div class="bg-white rounded-xl shadow-md overflow-hidden card-hover transition duration-300 relative">
+                    <div class="insurance-badge">پرفروش</div>
+                    <div class="bg-blue-100 p-6">
+                        <i class="fas fa-user-shield text-blue-600 text-4xl mb-4"></i>
+                        <h3 class="text-xl font-bold text-blue-900 mb-2">بیمه شخصی</h3>
+                        <p class="text-gray-600">پوشش کامل برای زندگی، سلامت و حوادث شخصی شما</p>
+                    </div>
+                    <div class="p-6">
+                        <ul class="space-y-3 mb-6">
+                            <li class="flex items-start">
+                                <i class="fas fa-check text-green-500 mt-1 ml-2"></i>
+                                <span>بیمه عمر و سرمایه‌گذاری</span>
+                            </li>
+                            <li class="flex items-start">
+                                <i class="fas fa-check text-green-500 mt-1 ml-2"></i>
+                                <span>بیمه درمان و تکمیلی</span>
+                            </li>
+                            <li class="flex items-start">
+                                <i class="fas fa-check text-green-500 mt-1 ml-2"></i>
+                                <span>بیمه حوادث</span>
+                            </li>
+                        </ul>
+                        <a href="#" class="text-blue-600 font-medium flex items-center">
+                            اطلاعات بیشتر
+                            <i class="fas fa-arrow-left mr-2"></i>
+                        </a>
+                    </div>
+                </div>
+                
+                <!-- کارت بیمه خودرو -->
+                <div class="bg-white rounded-xl shadow-md overflow-hidden card-hover transition duration-300 relative">
+                    <div class="insurance-badge">تخفیف ویژه</div>
+                    <div class="bg-blue-100 p-6">
+                        <i class="fas fa-car text-blue-600 text-4xl mb-4"></i>
+                        <h3 class="text-xl font-bold text-blue-900 mb-2">بیمه خودرو</h3>
+                        <p class="text-gray-600">پوشش کامل برای خودروی شما در برابر حوادث و خسارات</p>
+                    </div>
+                    <div class="p-6">
+                        <ul class="space-y-3 mb-6">
+                            <li class="flex items-start">
+                                <i class="fas fa-check text-green-500 mt-1 ml-2"></i>
+                                <span>بیمه شخص ثالث</span>
+                            </li>
+                            <li class="flex items-start">
+                                <i class="fas fa-check text-green-500 mt-1 ml-2"></i>
+                                <span>بیمه بدنه</span>
+                            </li>
+                            <li class="flex items-start">
+                                <i class="fas fa-check text-green-500 mt-1 ml-2"></i>
+                                <span>بیمه آتش‌سوزی و سرقت</span>
+                            </li>
+                        </ul>
+                        <a href="#" class="text-blue-600 font-medium flex items-center">
+                            اطلاعات بیشتر
+                            <i class="fas fa-arrow-left mr-2"></i>
+                        </a>
+                    </div>
+                </div>
+                
+                <!-- کارت بیمه مسکن -->
+                <div class="bg-white rounded-xl shadow-md overflow-hidden card-hover transition duration-300">
+                    <div class="bg-blue-100 p-6">
+                        <i class="fas fa-home text-blue-600 text-4xl mb-4"></i>
+                        <h3 class="text-xl font-bold text-blue-900 mb-2">بیمه مسکن</h3>
+                        <p class="text-gray-600">محافظت از خانه شما در برابر حوادث غیرمترقبه</p>
+                    </div>
+                    <div class="p-6">
+                        <ul class="space-y-3 mb-6">
+                            <li class="flex items-start">
+                                <i class="fas fa-check text-green-500 mt-1 ml-2"></i>
+                                <span>بیمه آتش‌سوزی</span>
+                            </li>
+                            <li class="flex items-start">
+                                <i class="fas fa-check text-green-500 mt-1 ml-2"></i>
+                                <span>بیمه زلزله</span>
+                            </li>
+                            <li class="flex items-start">
+                                <i class="fas fa-check text-green-500 mt-1 ml-2"></i>
+                                <span>بیمه سیل و طوفان</span>
+                            </li>
+                        </ul>
+                        <a href="#" class="text-blue-600 font-medium flex items-center">
+                            اطلاعات بیشتر
+                            <i class="fas fa-arrow-left mr-2"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="text-center mt-10">
+                <a href="#" class="inline-block bg-blue-600 hover:bg-blue-700 text-white px-6 py-3 rounded-lg font-bold transition duration-300">
+                    مشاهده تمام خدمات بیمه‌ای
+                    <i class="fas fa-arrow-left mr-2"></i>
+                </a>
+            </div>
+        </div>
+    </section>
+    
+    <!-- بخش محاسبه گر آنلاین -->
+    <section class="py-16 bg-gray-50" id="calculator">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-12">
+                <h2 class="text-3xl font-bold text-blue-900 mb-4">محاسبه گر آنلاین حق بیمه</h2>
+                <p class="text-gray-600 max-w-2xl mx-auto">با استفاده از ابزار هوشمند ما، حق بیمه خود را در کمتر از یک دقیقه محاسبه کنید</p>
+            </div>
+            
+            <div class="bg-white rounded-xl shadow-lg overflow-hidden max-w-4xl mx-auto">
+                <div class="grid grid-cols-1 md:grid-cols-3">
+                    <!-- تب‌های سمت راست -->
+                    <div class="bg-blue-900 text-white p-6">
+                        <h3 class="text-xl font-bold mb-6">نوع بیمه مورد نظر</h3>
+                        <div class="space-y-3">
+                            <button class="tab-button w-full text-right py-3 px-4 bg-blue-800 rounded-lg font-medium active" data-tab="third-party">بیمه شخص ثالث</button>
+                            <button class="tab-button w-full text-right py-3 px-4 bg-blue-900 hover:bg-blue-800 rounded-lg font-medium" data-tab="body">بیمه بدنه</button>
+                            <button class="tab-button w-full text-right py-3 px-4 bg-blue-900 hover:bg-blue-800 rounded-lg font-medium" data-tab="life">بیمه عمر</button>
+                            <button class="tab-button w-full text-right py-3 px-4 bg-blue-900 hover:bg-blue-800 rounded-lg font-medium" data-tab="health">بیمه درمان</button>
+                            <button class="tab-button w-full text-right py-3 px-4 bg-blue-900 hover:bg-blue-800 rounded-lg font-medium" data-tab="home">بیمه مسکن</button>
+                        </div>
+                    </div>
+                    
+                    <!-- فرم سمت چپ -->
+                    <div class="p-6 md:col-span-2">
+                        <div id="third-party" class="tab-content active">
+                            <h3 class="text-xl font-bold text-blue-900 mb-6">اطلاعات بیمه شخص ثالث</h3>
+                            
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-6">
+                                <div>
+                                    <label class="block text-gray-700 mb-2">مدل خودرو</label>
+                                    <select class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 form-input">
+                                        <option>انتخاب کنید</option>
+                                        <option>پژو 206</option>
+                                        <option>پژو 405</option>
+                                        <option>دنا پلاس</option>
+                                        <option>تیبا</option>
+                                    </select>
+                                </div>
+                                <div>
+                                    <label class="block text-gray-700 mb-2">سال ساخت</label>
+                                    <select class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 form-input">
+                                        <option>انتخاب کنید</option>
+                                        <option>1402</option>
+                                        <option>1401</option>
+                                        <option>1400</option>
+                                    </select>
+                                </div>
+                            </div>
+                            
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-6">
+                                <div>
+                                    <label class="block text-gray-700 mb-2">سن راننده اصلی</label>
+                                    <select class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 form-input">
+                                        <option>انتخاب کنید</option>
+                                        <option>کمتر از 23 سال</option>
+                                        <option>23 تا 30 سال</option>
+                                        <option>30 تا 50 سال</option>
+                                        <option>بیشتر از 50 سال</option>
+                                    </select>
+                                </div>
+                                <div>
+                                    <label class="block text-gray-700 mb-2">سابقه بیمه شخص ثالث</label>
+                                    <select class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 form-input">
+                                        <option>انتخاب کنید</option>
+                                        <option>بدون سابقه</option>
+                                        <option>1 سال</option>
+                                        <option>2 سال</option>
+                                        <option>3 سال یا بیشتر</option>
+                                    </select>
+                                </div>
+                            </div>
+                            
+                            <div class="mb-6">
+                                <label class="flex items-center">
+                                    <input type="checkbox" class="form-checkbox h-5 w-5 text-blue-600 ml-2">
+                                    <span class="text-gray-700">من با <a href="#" class="text-blue-600">شرایط و ضوابط</a> موافقم</span>
+                                </label>
+                            </div>
+                            
+                            <button class="w-full bg-blue-600 hover:bg-blue-700 text-white py-3 px-6 rounded-lg font-bold transition duration-300">
+                                محاسبه حق بیمه
+                                <i class="fas fa-calculator mr-2"></i>
+                            </button>
+                        </div>
+                        
+                        <div id="body" class="tab-content">
+                            <h3 class="text-xl font-bold text-blue-900 mb-6">اطلاعات بیمه بدنه</h3>
+                            <p class="text-gray-600 mb-6">برای محاسبه بیمه بدنه لطفا اطلاعات خودروی خود را وارد نمایید.</p>
+                            <!-- محتوای تب بیمه بدنه -->
+                        </div>
+                        
+                        <div id="life" class="tab-content">
+                            <h3 class="text-xl font-bold text-blue-900 mb-6">اطلاعات بیمه عمر</h3>
+                            <p class="text-gray-600 mb-6">برای محاسبه بیمه عمر لطفا اطلاعات شخصی خود را وارد نمایید.</p>
+                            <!-- محتوای تب بیمه عمر -->
+                        </div>
+                        
+                        <div id="health" class="tab-content">
+                            <h3 class="text-xl font-bold text-blue-900 mb-6">اطلاعات بیمه درمان</h3>
+                            <p class="text-gray-600 mb-6">برای محاسبه بیمه درمان لطفا اطلاعات سلامت خود را وارد نمایید.</p>
+                            <!-- محتوای تب بیمه درمان -->
+                        </div>
+                        
+                        <div id="home" class="tab-content">
+                            <h3 class="text-xl font-bold text-blue-900 mb-6">اطلاعات بیمه مسکن</h3>
+                            <p class="text-gray-600 mb-6">برای محاسبه بیمه مسکن لطفا اطلاعات ملک خود را وارد نمایید.</p>
+                            <!-- محتوای تب بیمه مسکن -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- بخش چرا ما -->
+    <section class="py-16 bg-white">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-12">
+                <h2 class="text-3xl font-bold text-blue-900 mb-4">چرا بیمه آرمان را انتخاب کنید؟</h2>
+                <p class="text-gray-600 max-w-2xl mx-auto">ما با ارائه خدمات منحصر به فرد، تجربه بیمه‌ای بی‌نظیری برای شما ایجاد می‌کنیم</p>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+                <div class="text-center p-6">
+                    <div class="bg-blue-100 w-20 h-20 rounded-full flex items-center justify-center mx-auto mb-4">
+                        <i class="fas fa-shield-alt text-blue-600 text-3xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-blue-900 mb-2">پوشش‌های جامع</h3>
+                    <p class="text-gray-600">بیش از 50 نوع پوشش بیمه‌ای برای تمام نیازهای شما</p>
+                </div>
+                
+                <div class="text-center p-6">
+                    <div class="bg-blue-100 w-20 h-20 rounded-full flex items-center justify-center mx-auto mb-4">
+                        <i class="fas fa-hand-holding-usd text-blue-600 text-3xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-blue-900 mb-2">قیمت مناسب</h3>
+                    <p class="text-gray-600">بهترین قیمت‌ها با بالاترین پوشش‌های بیمه‌ای</p>
+                </div>
+                
+                <div class="text-center p-6">
+                    <div class="bg-blue-100 w-20 h-20 rounded-full flex items-center justify-center mx-auto mb-4">
+                        <i class="fas fa-headset text-blue-600 text-3xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-blue-900 mb-2">پشتیبانی 24/7</h3>
+                    <p class="text-gray-600">پشتیبانی تمام وقت حتی در روزهای تعطیل</p>
+                </div>
+                
+                <div class="text-center p-6">
+                    <div class="bg-blue-100 w-20 h-20 rounded-full flex items-center justify-center mx-auto mb-4">
+                        <i class="fas fa-bolt text-blue-600 text-3xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-blue-900 mb-2">پرداخت سریع</h3>
+                    <p class="text-gray-600">پرداخت خسارت در کمتر من 72 ساعت کاری</p>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- بخش نظرات مشتریان -->
+    <section class="py-16 bg-gray-50">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-12">
+                <h2 class="text-3xl font-bold text-blue-900 mb-4">نظرات مشتریان ما</h2>
+                <p class="text-gray-600 max-w-2xl mx-auto">آنچه مشتریان درباره خدمات ما می‌گویند</p>
+            </div>
+            
+            <div class="swiper testimonialsSwiper">
+                <div class="swiper-wrapper">
+                    <!-- اسلاید 1 -->
+                    <div class="swiper-slide">
+                        <div class="testimonial-card p-8 h-full">
+                            <div class="flex items-center mb-4">
+                                <div class="flex items-center">
+                                    <i class="fas fa-star text-yellow-400"></i>
+                                    <i class="fas fa-star text-yellow-400"></i>
+                                    <i class="fas fa-star text-yellow-400"></i>
+                                    <i class="fas fa-star text-yellow-400"></i>
+                                    <i class="fas fa-star text-yellow-400"></i>
+                                </div>
+                                <span class="text-gray-500 text-sm mr-2">1 هفته پیش</span>
+                            </div>
+                            <p class="text-gray-700 mb-6">بیمه آرمان واقعا عالی هست. من بیش از 5 سال هست که از خدماتشون استفاده می‌کنم و همیشه پشتیبانی خوبی داشتم. پرداخت خسارت خیلی سریع انجام میشه.</p>
+                            <div class="flex items-center">
+                                <img src="img/logo.png" alt="مشتری" class="w-12 h-12 rounded-full mr-4">
+                                <div>
+                                    <h4 class="font-bold text-gray-800">محمد رضایی</h4>
+                                    <p class="text-gray-600 text-sm">بیمه شخص ثالث</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- اسلاید 2 -->
+                    <div class="swiper-slide">
+                        <div class="testimonial-card p-8 h-full">
+                            <div class="flex items-center mb-4">
+                                <div class="flex items-center">
+                                    <i class="fas fa-star text-yellow-400"></i>
+                                    <i class="fas fa-star text-yellow-400"></i>
+                                    <i class="fas fa-star text-yellow-400"></i>
+                                    <i class="fas fa-star text-yellow-400"></i>
+                                    <i class="fas fa-star text-yellow-400"></i>
+                                </div>
+                                <span class="text-gray-500 text-sm mr-2">1 ماه پیش</span>
+                            </div>
+                            <p class="text-gray-700 mb-6">برای بیمه عمر تحقیق زیادی کرده بودم و در نهایت بیمه آرمان رو انتخاب کردم. مشاوره خیلی خوبی گرفتم و طرحی که برام طراحی کردن واقعا به صرفه بود.</p>
+                            <div class="flex items-center">
+                                <img src="img/logo.png" alt="مشتری" class="w-12 h-12 rounded-full mr-4">
+                                <div>
+                                    <h4 class="font-bold text-gray-800">فاطمه محمدی</h4>
+                                    <p class="text-gray-600 text-sm">بیمه عمر</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- اسلاید 3 -->
+                    <div class="swiper-slide">
+                        <div class="testimonial-card p-8 h-full">
+                            <div class="flex items-center mb-4">
+                                <div class="flex items-center">
+                                    <i class="fas fa-star text-yellow-400"></i>
+                                    <i class="fas fa-star text-yellow-400"></i>
+                                    <i class="fas fa-star text-yellow-400"></i>
+                                    <i class="fas fa-star text-yellow-400"></i>
+                                    <i class="fas fa-star-half-alt text-yellow-400"></i>
+                                </div>
+                                <span class="text-gray-500 text-sm mr-2">2 ماه پیش</span>
+                            </div>
+                            <p class="text-gray-700 mb-6">بعد از یک تصادف که داشتم، بیمه آرمان خیلی سریع اقدام به پرداخت خسارت کرد. پشتیبانی تلفنی هم همیشه پاسخگو هستند. ممنون از خدمات خوبتون.</p>
+                            <div class="flex items-center">
+                                <img src="img/logo.png" alt="مشتری" class="w-12 h-12 rounded-full mr-4">
+                                <div>
+                                    <h4 class="font-bold text-gray-800">علی حسینی</h4>
+                                    <p class="text-gray-600 text-sm">بیمه بدنه</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- اسلاید 4 -->
+                    <div class="swiper-slide">
+                        <div class="testimonial-card p-8 h-full">
+                            <div class="flex items-center mb-4">
+                                <div class="flex items-center">
+                                    <i class="fas fa-star text-yellow-400"></i>
+                                    <i class="fas fa-star text-yellow-400"></i>
+                                    <i class="fas fa-star text-yellow-400"></i>
+                                    <i class="fas fa-star text-yellow-400"></i>
+                                    <i class="fas fa-star text-yellow-400"></i>
+                                </div>
+                                <span class="text-gray-500 text-sm mr-2">3 ماه پیش</span>
+                            </div>
+                            <p class="text-gray-700 mb-6">من برای کل خانواده‌ام بیمه درمان تکمیلی گرفتم. قیمت‌ها نسبت به کیفیت خدمات واقعا مناسب بود. مخصوصا بیمارستان‌های طرف قراردادشون خیلی خوب هستند.</p>
+                            <div class="flex items-center">
+                                <img src="https://via.placeholder.com/50x50" alt="مشتری" class="w-12 h-12 rounded-full mr-4">
+                                <div>
+                                    <h4 class="font-bold text-gray-800">زهرا کریمی</h4>
+                                    <p class="text-gray-600 text-sm">بیمه درمان</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="swiper-pagination mt-8"></div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- بخش آمار و ارقام -->
+    <section class="py-16 bg-blue-900 text-white">
+        <div class="container mx-auto px-4">
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-8 text-center">
+                <div>
+                    <div class="text-4xl font-bold mb-2">250K+</div>
+                    <div class="text-blue-200">مشتریان راضی</div>
+                </div>
+                <div>
+                    <div class="text-4xl font-bold mb-2">30+</div>
+                    <div class="text-blue-200">سال تجربه</div>
+                </div>
+                <div>
+                    <div class="text-4xl font-bold mb-2">95%</div>
+                    <div class="text-blue-200">رضایت مشتریان</div>
+                </div>
+                <div>
+                    <div class="text-4xl font-bold mb-2">50+</div>
+                    <div class="text-blue-200">نوع پوشش بیمه‌ای</div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- بخش سوالات متداول -->
+    <section class="py-16 bg-gray-50" id="faq">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-12">
+                <h2 class="text-3xl font-bold text-blue-900 mb-4">سوالات متداول</h2>
+                <p class="text-gray-600 max-w-2xl mx-auto">پاسخ سوالات خود را در این بخش پیدا کنید</p>
+            </div>
+            
+            <div class="max-w-3xl mx-auto">
+                <div class="bg-white rounded-lg shadow-md overflow-hidden mb-4">
+                    <button class="faq-question w-full text-right p-6 bg-white hover:bg-gray-50 flex justify-between items-center">
+                        <span class="font-medium text-lg">چگونه می‌توانم بیمه شخص ثالث خود را تمدید کنم؟</span>
+                        <i class="fas fa-chevron-down text-blue-600 transition-transform duration-300"></i>
+                    </button>
+                    <div class="faq-answer px-6 pb-6 hidden">
+                        <p class="text-gray-600">برای تمدید بیمه شخص ثالث می‌توانید به سادگی وارد حساب کاربری خود در سایت شوید، در بخش "بیمه‌های من" روی گزینه تمدید کلیک کنید و مراحل پرداخت را انجام دهید. همچنین می‌توانید از طریق تماس با پشتیبانی ما این کار را انجام دهید.</p>
+                    </div>
+                </div>
+                
+                <div class="bg-white rounded-lg shadow-md overflow-hidden mb-4">
+                    <button class="faq-question w-full text-right p-6 bg-white hover:bg-gray-50 flex justify-between items-center">
+                        <span class="font-medium text-lg">چه مدارکی برای دریافت خسارت بیمه بدنه نیاز است؟</span>
+                        <i class="fas fa-chevron-down text-blue-600 transition-transform duration-300"></i>
+                    </button>
+                    <div class="faq-answer px-6 pb-6 hidden">
+                        <p class="text-gray-600">برای دریافت خسارت بیمه بدنه به مدارک زیر نیاز دارید:<br>
+                        1. اصل بیمه نامه بدنه<br>
+                        2. گواهینامه راننده خودرو در زمان حادثه<br>
+                        3. مدارک شناسایی (کارت ملی و شناسنامه)<br>
+                        4. تصویر کارت خودرو<br>
+                        5. گزارش تصادف در صورت وجود<br>
+                        6. فاکتورهای تعمیرگاه</p>
+                    </div>
+                </div>
+                
+                <div class="bg-white rounded-lg shadow-md overflow-hidden mb-4">
+                    <button class="faq-question w-full text-right p-6 bg-white hover:bg-gray-50 flex justify-between items-center">
+                        <span class="font-medium text-lg">تفاوت بیمه عمر و بیمه بازنشستگی چیست؟</span>
+                        <i class="fas fa-chevron-down text-blue-600 transition-transform duration-300"></i>
+                    </button>
+                    <div class="faq-answer px-6 pb-6 hidden">
+                        <p class="text-gray-600">بیمه عمر عمدتاً برای پوشش خطر فوت بیمه‌گزار طراحی شده و در صورت فوت فرد، سرمایه بیمه به بازماندگان پرداخت می‌شود. در حالی که بیمه بازنشستگی یک طرح پس‌انداز بلندمدت است که در زمان بازنشستگی، مبلغی به صورت ماهانه یا یکجا به بیمه‌گزار پرداخت می‌شود. برخی طرح‌ها ترکیبی من هر دو هستند.</p>
+                    </div>
+                </div>
+                
+                <div class="bg-white rounded-lg shadow-md overflow-hidden mb-4">
+                    <button class="faq-question w-full text-right p-6 bg-white hover:bg-gray-50 flex justify-between items-center">
+                        <span class="font-medium text-lg">آیا امکان تغییر نوع بیمه در طول مدت قرارداد وجود دارد؟</span>
+                        <i class="fas fa-chevron-down text-blue-600 transition-transform duration-300"></i>
+                    </button>
+                    <div class="faq-answer px-6 pb-6 hidden">
+                        <p class="text-gray-600">بله، در بسیاری از بیمه‌نامه‌ها امکان ارتقا یا تغییر پوشش‌ها وجود دارد. برای این کار می‌توانید با کارشناسان ما تماس بگیرید یا از طریق پنل کاربری درخواست تغییر بیمه را ثبت کنید. توجه داشته باشید که ممکن است این تغییرات بر حق بیمه شما تأثیر بگذارد.</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="text-center mt-10">
+                <a href="#" class="inline-block bg-blue-600 hover:bg-blue-700 text-white px-6 py-3 rounded-lg font-bold transition duration-300">
+                    مشاهده تمام سوالات
+                    <i class="fas fa-arrow-left mr-2"></i>
+                </a>
+            </div>
+        </div>
+    </section>
+    
+    <!-- بخش مقالات آموزشی -->
+    <section class="py-16 bg-white" id="blog">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-12">
+                <h2 class="text-3xl font-bold text-blue-900 mb-4">مقالات آموزشی بیمه</h2>
+                <p class="text-gray-600 max-w-2xl mx-auto">آخرین مقالات و راهنمایی‌های تخصصی در زمینه بیمه</p>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <div class="bg-white rounded-xl shadow-md overflow-hidden card-hover transition duration-300">
+                    <img src="img/poster 2.png" alt="مقاله بیمه" class="w-full h-48 object-cover">
+                    <div class="p-6">
+                        <span class="text-blue-600 text-sm font-medium">بیمه خودرو</span>
+                        <h3 class="text-xl font-bold text-blue-900 my-3">10 نکته طلایی برای کاهش حق بیمه شخص ثالث</h3>
+                        <p class="text-gray-600 mb-4">با رعایت این نکات ساده می‌توانید تا 30% در حق بیمه سالانه خود صرفه‌جویی کنید...</p>
+                        <a href="#" class="text-blue-600 font-medium flex items-center">
+                            مطالعه مقاله
+                            <i class="fas fa-arrow-left mr-2"></i>
+                        </a>
+                    </div>
+                </div>
+                
+                <div class="bg-white rounded-xl shadow-md overflow-hidden card-hover transition duration-300">
+                    <img src="img/poster 2.png" alt="مقاله بیمه" class="w-full h-48 object-cover">
+                    <div class="p-6">
+                        <span class="text-blue-600 text-sm font-medium">بیمه مسکن</span>
+                        <h3 class="text-xl font-bold text-blue-900 my-3">چگونه خانه خود را در برابر زلزله بیمه کنیم؟</h3>
+                        <p class="text-gray-600 mb-4">زلزله یکی از مخرب‌ترین بلایای طبیعی است که می‌تواند خسارات جبران‌ناپذیری به همراه داشته باشد...</p>
+                        <a href="#" class="text-blue-600 font-medium flex items-center">
+                            مطالعه مقاله
+                            <i class="fas fa-arrow-left mr-2"></i>
+                        </a>
+                    </div>
+                </div>
+                
+                <div class="bg-white rounded-xl shadow-md overflow-hidden card-hover transition duration-300">
+                    <img src="img/poster 2.png" alt="مقاله بیمه" class="w-full h-48 object-cover">
+                    <div class="p-6">
+                        <span class="text-blue-600 text-sm font-medium">بیمه عمر</span>
+                        <h3 class="text-xl font-bold text-blue-900 my-3">مقایسه بیمه عمر و سرمایه‌گذاری در بازارهای دیگر</h3>
+                        <p class="text-gray-600 mb-4">بیمه عمر علاوه بر پوشش ریسک فوت، می‌تواند به عنوان یک ابزار سرمایه‌گذاری بلندمدت نیز عمل کند...</p>
+                        <a href="#" class="text-blue-600 font-medium flex items-center">
+                            مطالعه مقاله
+                            <i class="fas fa-arrow-left mr-2"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="text-center mt-10">
+                <a href="#" class="inline-block bg-blue-600 hover:bg-blue-700 text-white px-6 py-3 rounded-lg font-bold transition duration-300">
+                    مشاهده تمام مقالات
+                    <i class="fas fa-arrow-left mr-2"></i>
+                </a>
+            </div>
+        </div>
+    </section>
+    
+    <!-- بخش تماس با ما -->
+    <section class="py-16 bg-gray-50" id="contact">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-12">
+                <h2 class="text-3xl font-bold text-blue-900 mb-4">تماس با ما</h2>
+                <p class="text-gray-600 max-w-2xl mx-auto">کارشناسان ما آماده پاسخگویی به سوالات شما هستند</p>
+            </div>
+            
+            <div class="max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-2 gap-12">
+                <!-- اطلاعات تماس -->
+                <div>
+                    <div class="bg-white rounded-xl shadow-md p-8 mb-8">
+                        <h3 class="text-xl font-bold text-blue-900 mb-6">اطلاعات تماس</h3>
+                        
+                        <div class="space-y-6">
+                            <div class="flex items-start">
+                                <div class="bg-blue-100 w-12 h-12 rounded-full flex items-center justify-center text-blue-600 mr-4">
+                                    <i class="fas fa-map-marker-alt text-xl"></i>
+                                </div>
+                                <div>
+                                    <h4 class="font-bold text-gray-800">آدرس</h4>
+                                    <p class="text-gray-600">تهران، خیابان ولیعصر، پلاک 1000، طبقه 5</p>
+                                </div>
+                            </div>
+                            
+                            <div class="flex items-start">
+                                <div class="bg-blue-100 w-12 h-12 rounded-full flex items-center justify-center text-blue-600 mr-4">
+                                    <i class="fas fa-phone-alt text-xl"></i>
+                                </div>
+                                <div>
+                                    <h4 class="font-bold text-gray-800">تلفن</h4>
+                                    <p class="text-gray-600">021-91000000</p>
+                                    <p class="text-gray-600">09120000000</p>
+                                </div>
+                            </div>
+                            
+                            <div class="flex items-start">
+                                <div class="bg-blue-100 w-12 h-12 rounded-full flex items-center justify-center text-blue-600 mr-4">
+                                    <i class="fas fa-envelope text-xl"></i>
+                                </div>
+                                <div>
+                                    <h4 class="font-bold text-gray-800">ایمیل</h4>
+                                    <p class="text-gray-600">info@arman-insurance.com</p>
+                                    <p class="text-gray-600">support@arman-insurance.com</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="bg-white rounded-xl shadow-md p-8">
+                        <h3 class="text-xl font-bold text-blue-900 mb-6">ساعات کاری</h3>
+                        
+                        <div class="space-y-4">
+                            <div class="flex justify-between border-b border-gray-100 pb-3">
+                                <span class="font-medium text-gray-700">شنبه تا چهارشنبه</span>
+                                <span class="text-gray-600">8:00 صبح تا 16:00 عصر</span>
+                            </div>
+                            <div class="flex justify-between border-b border-gray-100 pb-3">
+                                <span class="font-medium text-gray-700">پنجشنبه</span>
+                                <span class="text-gray-600">8:00 صبح تا 12:00 ظهر</span>
+                            </div>
+                            <div class="flex justify-between">
+                                <span class="font-medium text-gray-700">جمعه و تعطیلات رسمی</span>
+                                <span class="text-gray-600">تعطیل</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- فرم تماس -->
+                <div class="bg-white rounded-xl shadow-md p-8">
+                    <h3 class="text-xl font-bold text-blue-900 mb-6">پیام به ما</h3>
+                    
+                    <form id="contactForm">
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-4">
+                            <div>
+                                <label class="block text-gray-700 mb-2">نام و نام خانوادگی</label>
+                                <input type="text" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 form-input" required>
+                            </div>
+                            <div>
+                                <label class="block text-gray-700 mb-2">شماره تماس</label>
+                                <input type="tel" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 form-input" required>
+                            </div>
+                        </div>
+                        
+                        <div class="mb-4">
+                            <label class="block text-gray-700 mb-2">ایمیل</label>
+                            <input type="email" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 form-input" required>
+                        </div>
+                        
+                        <div class="mb-4">
+                            <label class="block text-gray-700 mb-2">موضوع</label>
+                            <select class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 form-input" required>
+                                <option value="">انتخاب کنید</option>
+                                <option>پرسش درباره بیمه</option>
+                                <option>گزارش مشکل</option>
+                                <option>پیشنهادات</option>
+                                <option>سایر</option>
+                            </select>
+                        </div>
+                        
+                        <div class="mb-6">
+                            <label class="block text-gray-700 mb-2">متن پیام</label>
+                            <textarea rows="5" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 form-input" required></textarea>
+                        </div>
+                        
+                        <button type="submit" class="w-full bg-blue-600 hover:bg-blue-700 text-white py-3 px-6 rounded-lg font-bold transition duration-300 flex items-center justify-center">
+                            <span id="submitText">ارسال پیام</span>
+                            <span id="submitLoading" class="loading-spinner hidden ml-2"></span>
+                            <i id="submitIcon" class="fas fa-paper-plane mr-2"></i>
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- بخش نقشه -->
+    <div class="h-96 bg-gray-200">
+        <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3239.676343553127!2d51.38991431527026!3d35.72152398018581!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zMzXCsDQzJzE3LjUiTiA1McKwMjMnMzIuNiJF!5e0!3m2!1sen!2s!4v1620000000000!5m2!1sen!2s" width="100%" height="100%" style="border:0;" allowfullscreen="" loading="lazy"></iframe>
+    </div>
+    
+    <!-- فوتر -->
+    <footer class="bg-blue-900 text-white pt-16 pb-8">
+        <div class="container mx-auto px-4">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 mb-12">
+                <div>
+                    <h3 class="text-xl font-bold mb-6">بیمه آرمان</h3>
+                    <p class="text-blue-200 mb-4">با بیش از 30 سال تجربه در صنعت بیمه، ما متعهد به ارائه بهترین خدمات و پوشش‌های بیمه‌ای به مشتریان خود هستیم.</p>
+                    <div class="flex space-x-4 space-x-reverse">
+                        <a href="#" class="bg-blue-800 w-10 h-10 rounded-full flex items-center justify-center hover:bg-blue-700 transition duration-300">
+                            <i class="fab fa-instagram"></i>
+                        </a>
+                        <a href="#" class="bg-blue-800 w-10 h-10 rounded-full flex items-center justify-center hover:bg-blue-700 transition duration-300">
+                            <i class="fab fa-telegram"></i>
+                        </a>
+                        <a href="#" class="bg-blue-800 w-10 h-10 rounded-full flex items-center justify-center hover:bg-blue-700 transition duration-300">
+                            <i class="fab fa-linkedin"></i>
+                        </a>
+                        <a href="#" class="bg-blue-800 w-10 h-10 rounded-full flex items-center justify-center hover:bg-blue-700 transition duration-300">
+                            <i class="fab fa-twitter"></i>
+                        </a>
+                    </div>
+                </div>
+                
+                <div>
+                    <h3 class="text-xl font-bold mb-6">لینک‌های سریع</h3>
+                    <ul class="space-y-3">
+                        <li><a href="#" class="text-blue-200 hover:text-white transition duration-300">صفحه اصلی</a></li>
+                        <li><a href="#services" class="text-blue-200 hover:text-white transition duration-300">خدمات بیمه</a></li>
+                        <li><a href="#calculator" class="text-blue-200 hover:text-white transition duration-300">محاسبه گر آنلاین</a></li>
+                        <li><a href="#blog" class="text-blue-200 hover:text-white transition duration-300">مقالات</a></li>
+                        <li><a href="#faq" class="text-blue-200 hover:text-white transition duration-300">سوالات متداول</a></li>
+                        <li><a href="#contact" class="text-blue-200 hover:text-white transition duration-300">تماس با ما</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h3 class="text-xl font-bold mb-6">خدمات بیمه‌ای</h3>
+                    <ul class="space-y-3">
+                        <li><a href="#" class="text-blue-200 hover:text-white transition duration-300">بیمه شخص ثالث</a></li>
+                        <li><a href="#" class="text-blue-200 hover:text-white transition duration-300">بیمه بدنه</a></li>
+                        <li><a href="#" class="text-blue-200 hover:text-white transition duration-300">بیمه عمر</a></li>
+                        <li><a href="#" class="text-blue-200 hover:text-white transition duration-300">بیمه درمان</a></li>
+                        <li><a href="#" class="text-blue-200 hover:text-white transition duration-300">بیمه مسکن</a></li>
+                        <li><a href="#" class="text-blue-200 hover:text-white transition duration-300">بیمه آتش‌سوزی</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h3 class="text-xl font-bold mb-6">خبرنامه</h3>
+                    <p class="text-blue-200 mb-4">با عضویت در خبرنامه از آخرین تخفیف‌ها و خدمات بیمه‌ای ما مطلع شوید.</p>
+                    <form class="flex">
+                        <input type="email" placeholder="آدرس ایمیل" class="px-4 py-2 rounded-r-lg w-full focus:outline-none text-gray-800">
+                        <button class="bg-blue-600 hover:bg-blue-700 px-4 py-2 rounded-l-lg transition duration-300">
+                            <i class="fas fa-paper-plane"></i>
+                        </button>
+                    </form>
+                </div>
+            </div>
+            
+            <div class="border-t border-blue-800 pt-8 flex flex-col md:flex-row justify-between items-center">
+                <p class="text-blue-200 mb-4 md:mb-0">© 2023 شرکت بیمه آرمان. تمام حقوق محفوظ است.</p>
+                <div class="flex space-x-6 space-x-reverse">
+                    <a href="#" class="text-blue-200 hover:text-white transition duration-300">حریم خصوصی</a>
+                    <a href="#" class="text-blue-200 hover:text-white transition duration-300">قوانین و مقررات</a>
+                    <a href="#" class="text-blue-200 hover:text-white transition duration-300">سوالات متداول</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+    
+    <!-- دکمه بازگشت به بالا -->
+    <div id="backToTop" class="back-to-top">
+        <i class="fas fa-arrow-up"></i>
+    </div>
+    
+    <!-- چت بات -->
+    <div class="chatbot-toggle">
+        <button id="chatbotButton" class="bg-blue-600 text-white w-16 h-16 rounded-full shadow-xl flex items-center justify-center hover:bg-blue-700 transition duration-300">
+            <i class="fas fa-comment-dots text-2xl"></i>
+        </button>
+    </div>
+    
+    <div id="chatbotContainer" class="chatbot-container">
+        <div class="h-full flex flex-col">
+            <!-- هدر چت بات -->
+            <div class="bg-blue-600 text-white p-4 rounded-t-lg flex items-center justify-between">
+                <div class="flex items-center">
+                    <i class="fas fa-robot text-xl mr-2"></i>
+                    <h3 class="font-bold">راهنمای بیمه آرمان</h3>
+                </div>
+                <button id="closeChatbot" class="text-white hover:text-gray-200">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            
+            <!-- بدنه چت -->
+            <div class="chat-messages">
+                <div class="bot-message">
+                    سلام! من ربات راهنمای بیمه آرمان هستم. چطور می‌توانم به شما کمک کنم؟
+                </div>
+                
+                <div class="user-message">
+                    می‌خوام درباره بیمه شخص ثالث اطلاعات داشته باشم
+                </div>
+                
+                <div class="bot-message">
+                    بیمه شخص ثالث پوششی است که خسارات وارد شده به اشخاص ثالث در اثر حوادث رانندگی را جبران می‌کند. برای اطلاعات بیشتر می‌توانید از گزینه‌های زیر انتخاب کنید:
+                </div>
+                
+                <div class="quick-replies-container">
+                    <button class="quick-reply-btn">مدارک لازم</button>
+                    <button class="quick-reply-btn">محاسبه حق بیمه</button>
+                    <button class="quick-reply-btn">شرایط تمدید</button>
+                </div>
+            </div>
+            
+            <!-- فیلد ارسال پیام -->
+            <div class="chat-input-container">
+                <div class="flex">
+                    <input type="text" placeholder="پیام خود را بنویسید..." class="px-4 py-2 rounded-r-lg border border-gray-300 w-full focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500">
+                    <button class="bg-blue-600 hover:bg-blue-700 text-white px-4 py-2 rounded-l-lg transition duration-300">
+                        <i class="fas fa-paper-plane"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+  <!-- اسکریپت‌ها -->
+  <script src="https://cdn.jsdelivr.net/npm/swiper@9/swiper-bundle.min.js"></script>
+  <script>
+    // فعال‌سازی Swiper
+    new Swiper('.brandsSwiper', {
+      slidesPerView: 3,
+      spaceBetween: 20,
+      loop: true,
+      autoplay: { delay: 2000 },
+      breakpoints: {
+        640: { slidesPerView: 3 },
+        768: { slidesPerView: 4 },
+        1024: { slidesPerView: 5 },
+      },
+    });
+
+    new Swiper('.testimonialsSwiper', {
+      slidesPerView: 1,
+      loop: true,
+      pagination: { el: '.swiper-pagination', clickable: true },
+      autoplay: { delay: 5000 },
+    });
+
+    // منوی موبایل
+    document.getElementById('mobileMenuButton')?.addEventListener('click', () => {
+      document.getElementById('mobileMenu')?.classList.add('active');
+      document.getElementById('mobileMenuOverlay')?.classList.add('active');
+    });
+    document.getElementById('closeMobileMenu')?.addEventListener('click', () => {
+      document.getElementById('mobileMenu')?.classList.remove('active');
+      document.getElementById('mobileMenuOverlay')?.classList.remove('active');
+    });
+
+    // تب‌های محاسبه‌گر
+    document.querySelectorAll('.tab-button').forEach(button => {
+      button.addEventListener('click', () => {
+        document.querySelectorAll('.tab-button').forEach(btn => btn.classList.remove('active'));
+        document.querySelectorAll('.tab-content').forEach(tab => tab.classList.remove('active'));
+        button.classList.add('active');
+        document.getElementById(button.dataset.tab).classList.add('active');
+      });
+    });
+
+    // سوالات متداول
+    document.querySelectorAll('.faq-question').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const content = btn.nextElementSibling;
+        content.classList.toggle('hidden');
+        btn.querySelector('i').classList.toggle('rotate-180');
+      });
+    });
+
+    // بازگشت به بالا
+    const backToTop = document.getElementById('backToTop');
+    window.addEventListener('scroll', () => {
+      if (window.scrollY > 300) {
+        backToTop?.classList.add('active');
+      } else {
+        backToTop?.classList.remove('active');
+      }
+    });
+    backToTop?.addEventListener('click', () => {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+
+    // چت‌بات
+    document.getElementById('chatbotButton')?.addEventListener('click', () => {
+      document.getElementById('chatbotContainer')?.classList.toggle('active');
+    });
+    document.getElementById('closeChatbot')?.addEventListener('click', () => {
+      document.getElementById('chatbotContainer')?.classList.remove('active');
+    });
+
+    // فرم تماس با ما
+    const contactForm = document.getElementById('contactForm');
+    contactForm?.addEventListener('submit', function(e) {
+      e.preventDefault();
+      document.getElementById('submitText').textContent = 'در حال ارسال...';
+      document.getElementById('submitLoading').classList.remove('hidden');
+      document.getElementById('submitIcon').classList.add('hidden');
+
+      setTimeout(() => {
+        alert('پیام شما با موفقیت ارسال شد!');
+        contactForm.reset();
+        document.getElementById('submitText').textContent = 'ارسال پیام';
+        document.getElementById('submitLoading').classList.add('hidden');
+        document.getElementById('submitIcon').classList.remove('hidden');
+      }, 1500);
+    });
+  </script>
+</html>

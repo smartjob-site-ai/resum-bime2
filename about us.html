@@ -1,0 +1,760 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>درباره ما | بیمه آرمان</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Vazirmatn:wght@100;300;400;500;700;900&display=swap');
+        
+        :root {
+            --primary-color: #2563eb;
+            --primary-dark: #1e40af;
+            --secondary-color: #f59e0b;
+            --light-blue: #dbeafe;
+            --dark-blue: #1e3a8a;
+        }
+        
+        body {
+            font-family: 'Vazirmatn', sans-serif;
+            background-color: #f8fafc;
+            scroll-behavior: smooth;
+        }
+        
+        .hero-gradient {
+            background: linear-gradient(135deg, var(--primary-color) 0%, var(--primary-dark) 100%);
+        }
+        
+        .timeline-item {
+            position: relative;
+            padding-right: 50px;
+        }
+        
+        .timeline-item:not(:last-child):after {
+            content: '';
+            position: absolute;
+            top: 30px;
+            right: 0;
+            height: 100%;
+            width: 2px;
+            background: var(--primary-color);
+        }
+        
+        .timeline-dot {
+            width: 24px;
+            height: 24px;
+            background: var(--primary-color);
+            border: 4px solid white;
+            border-radius: 50%;
+            position: absolute;
+            top: 0;
+            right: -12px;
+            z-index: 10;
+        }
+        
+        .team-card:hover .team-overlay {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        
+        .team-overlay {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: all 0.3s ease;
+        }
+        
+        .counter-item {
+            transition: all 0.3s ease;
+        }
+        
+        .counter-item:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+        }
+        
+        .animated-underline {
+            position: relative;
+        }
+        
+        .animated-underline::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: -2px;
+            right: 0;
+            background-color: var(--primary-color);
+            transition: width 0.3s ease;
+        }
+        
+        .animated-underline:hover::after {
+            width: 100%;
+        }
+        
+        .floating {
+            animation: floating 3s ease-in-out infinite;
+        }
+        
+        @keyframes floating {
+            0% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+            100% { transform: translateY(0px); }
+        }
+        
+        .feature-icon {
+            width: 60px;
+            height: 60px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            margin-bottom: 20px;
+        }
+        
+        .back-to-top {
+            position: fixed;
+            bottom: 30px;
+            left: 30px;
+            width: 50px;
+            height: 50px;
+            background: var(--primary-color);
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s ease;
+            z-index: 999;
+        }
+        
+        .back-to-top.active {
+            opacity: 1;
+            visibility: visible;
+        }
+        
+        .swiper-pagination-bullet {
+            background: white !important;
+            opacity: 0.5 !important;
+        }
+        
+        .swiper-pagination-bullet-active {
+            opacity: 1 !important;
+            background: var(--secondary-color) !important;
+        }
+    </style>
+</head>
+<body>
+    <!-- نوار بالای صفحه -->
+    <div class="bg-blue-900 text-white py-2 px-4 text-sm">
+        <div class="container mx-auto flex justify-between items-center">
+            <div class="flex space-x-4 space-x-reverse">
+                <a href="tel:02191000000" class="hover:text-blue-200 transition"><i class="fas fa-phone-alt ml-1"></i> 021-91000000</a>
+                <a href="mailto:info@arman-insurance.com" class="hover:text-blue-200 transition"><i class="fas fa-envelope ml-1"></i> info@arman-insurance.com</a>
+            </div>
+            <div class="flex space-x-4 space-x-reverse">
+                <a href="#" class="hover:text-blue-200 transition"><i class="fab fa-instagram"></i></a>
+                <a href="#" class="hover:text-blue-200 transition"><i class="fab fa-telegram"></i></a>
+                <a href="#" class="hover:text-blue-200 transition"><i class="fab fa-linkedin"></i></a>
+            </div>
+        </div>
+    </div>
+    
+    <!-- هدر اصلی -->
+    <header class="bg-white shadow-sm sticky top-0 z-50">
+        <div class="container mx-auto px-4 py-4 flex justify-between items-center">
+            <div class="flex items-center">
+                <img src="https://via.placeholder.com/50x50" alt="لوگو بیمه آرمان" class="h-12">
+                <h1 class="text-xl font-bold text-blue-900 mr-2">بیمه آرمان</h1>
+            </div>
+            
+            <nav class="hidden md:flex space-x-8 space-x-reverse">
+                <a href="#" class="text-gray-600 hover:text-blue-900 font-medium animated-underline">صفحه اصلی</a>
+                <a href="#" class="text-gray-600 hover:text-blue-900 font-medium animated-underline">خدمات بیمه</a>
+                <a href="#" class="text-gray-600 hover:text-blue-900 font-medium animated-underline">محاسبه گر آنلاین</a>
+                <a href="#" class="text-gray-600 hover:text-blue-900 font-medium animated-underline">مقالات</a>
+                <a href="#" class="text-blue-900 font-medium animated-underline">درباره ما</a>
+                <a href="#" class="text-gray-600 hover:text-blue-900 font-medium animated-underline">تماس با ما</a>
+            </nav>
+            
+            <div class="flex items-center space-x-3 space-x-reverse">
+                <a href="#" class="bg-blue-600 hover:bg-blue-700 text-white px-4 py-2 rounded-lg font-medium transition duration-300 hidden md:block">ورود / ثبت نام</a>
+                <button id="mobileMenuButton" class="md:hidden text-gray-600">
+                    <i class="fas fa-bars text-xl"></i>
+                </button>
+            </div>
+        </div>
+    </header>
+    
+    <!-- هیرو بخش درباره ما -->
+    <section class="hero-gradient text-white py-20">
+        <div class="container mx-auto px-4">
+            <div class="max-w-4xl mx-auto text-center">
+                <h1 class="text-4xl md:text-5xl font-bold mb-6">درباره بیمه آرمان</h1>
+                <p class="text-xl md:text-2xl mb-8">بیش از سه دهه تجربه در ارائه خدمات بیمه‌ای با کیفیت و نوآورانه</p>
+                <div class="flex justify-center">
+                    <a href="#mission" class="bg-white text-blue-900 hover:bg-gray-100 px-6 py-3 rounded-lg font-bold transition duration-300 inline-flex items-center">
+                        آشنایی با ما
+                        <i class="fas fa-arrow-left mr-2"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- بخش معرفی شرکت -->
+    <section class="py-16 bg-white" id="mission">
+        <div class="container mx-auto px-4">
+            <div class="flex flex-col lg:flex-row items-center">
+                <div class="lg:w-1/2 mb-12 lg:mb-0 lg:pl-12">
+                    <h2 class="text-3xl font-bold text-blue-900 mb-6">شرکت بیمه آرمان</h2>
+                    <p class="text-gray-600 mb-6 leading-relaxed">
+                        شرکت بیمه آرمان در سال 1370 با هدف ارائه خدمات بیمه‌ای نوین و با کیفیت تأسیس شد. ما با تکیه بر دانش فنی و تجربه کارشناسان خود، همواره در تلاش بوده‌ایم تا بهترین راهکارهای بیمه‌ای را به مشتریان خود ارائه دهیم.
+                    </p>
+                    <p class="text-gray-600 mb-8 leading-relaxed">
+                        امروز بیمه آرمان با بیش از 30 سال سابقه درخشان، یکی از پیشگامان صنعت بیمه کشور محسوب می‌شود. ما با شبکه گسترده نمایندگی‌های خود در سراسر کشور و پشتیبانی 24 ساعته، آماده خدمت‌رسانی به هموطنان عزیز هستیم.
+                    </p>
+                    <div class="flex flex-wrap gap-4">
+                        <div class="bg-blue-50 px-6 py-4 rounded-lg">
+                            <div class="flex items-center">
+                                <div class="bg-blue-100 w-12 h-12 rounded-full flex items-center justify-center text-blue-600 mr-4">
+                                    <i class="fas fa-medal text-xl"></i>
+                                </div>
+                                <div>
+                                    <h4 class="font-bold text-blue-900">رتبه یک بیمه</h4>
+                                    <p class="text-gray-600 text-sm">در 5 سال اخیر</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="bg-blue-50 px-6 py-4 rounded-lg">
+                            <div class="flex items-center">
+                                <div class="bg-blue-100 w-12 h-12 rounded-full flex items-center justify-center text-blue-600 mr-4">
+                                    <i class="fas fa-users text-xl"></i>
+                                </div>
+                                <div>
+                                    <h4 class="font-bold text-blue-900">+500,000</h4>
+                                    <p class="text-gray-600 text-sm">مشتری راضی</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="lg:w-1/2 relative">
+                    <div class="bg-blue-100 rounded-2xl overflow-hidden shadow-xl">
+                        <img src="img/photo.avif" alt="دفتر بیمه آرمان" class="w-full h-auto">
+                    </div>
+                    <div class="absolute -bottom-6 -left-6 bg-white p-6 rounded-xl shadow-lg hidden lg:block">
+                        <div class="flex items-center">
+                            <div class="bg-blue-100 w-16 h-16 rounded-full flex items-center justify-center text-blue-600 mr-4">
+                                <i class="fas fa-award text-2xl"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-blue-900">شرکت نمونه بیمه</h4>
+                                <p class="text-gray-600">در سال 1401</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- بخش چشم انداز و ماموریت -->
+    <section class="py-16 bg-gray-50">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-12">
+                <h2 class="text-3xl font-bold text-blue-900 mb-4">چشم انداز و ماموریت ما</h2>
+                <p class="text-gray-600 max-w-2xl mx-auto">آنچه ما را از دیگران متمایز می‌کند</p>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <div class="bg-white p-8 rounded-xl shadow-md hover:shadow-lg transition duration-300">
+                    <div class="feature-icon bg-blue-100 text-blue-600 mx-auto">
+                        <i class="fas fa-eye text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-center text-blue-900 mb-4">چشم انداز</h3>
+                    <p class="text-gray-600 text-center">
+                        تبدیل شدن به برترین ارائه‌دهنده خدمات بیمه‌ای در منطقه با تمرکز بر نوآوری، کیفیت و رضایت مشتری
+                    </p>
+                </div>
+                
+                <div class="bg-white p-8 rounded-xl shadow-md hover:shadow-lg transition duration-300">
+                    <div class="feature-icon bg-blue-100 text-blue-600 mx-auto">
+                        <i class="fas fa-bullseye text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-center text-blue-900 mb-4">ماموریت</h3>
+                    <p class="text-gray-600 text-center">
+                        ارائه راهکارهای بیمه‌ای هوشمند و مقرون به صرفه برای تأمین امنیت و آرامش خاطر مشتریان
+                    </p>
+                </div>
+                
+                <div class="bg-white p-8 rounded-xl shadow-md hover:shadow-lg transition duration-300">
+                    <div class="feature-icon bg-blue-100 text-blue-600 mx-auto">
+                        <i class="fas fa-star text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-center text-blue-900 mb-4">ارزش‌ها</h3>
+                    <p class="text-gray-600 text-center">
+                        صداقت، شفافیت، مسئولیت‌پذیری و تعهد به مشتری محوری در تمامی سطوح سازمانی
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- بخش تاریخچه -->
+    <section class="py-16 bg-white">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-12">
+                <h2 class="text-3xl font-bold text-blue-900 mb-4">تاریخچه بیمه آرمان</h2>
+                <p class="text-gray-600 max-w-2xl mx-auto">سفر ما از ابتدا تا امروز</p>
+            </div>
+            
+            <div class="max-w-3xl mx-auto">
+                <div class="timeline-item mb-12">
+                    <div class="timeline-dot"></div>
+                    <div class="bg-blue-50 p-6 rounded-xl">
+                        <div class="flex justify-between items-start mb-2">
+                            <h3 class="text-xl font-bold text-blue-900">تأسیس شرکت</h3>
+                            <span class="bg-blue-100 text-blue-800 px-3 py-1 rounded-full text-sm font-medium">1370</span>
+                        </div>
+                        <p class="text-gray-600">
+                            بیمه آرمان در سال 1370 با سرمایه اولیه 50 میلیارد ریال و با هدف ارائه خدمات بیمه‌ای نوین تأسیس شد. اولین شعبه ما در تهران آغاز به کار کرد.
+                        </p>
+                    </div>
+                </div>
+                
+                <div class="timeline-item mb-12">
+                    <div class="timeline-dot"></div>
+                    <div class="bg-blue-50 p-6 rounded-xl">
+                        <div class="flex justify-between items-start mb-2">
+                            <h3 class="text-xl font-bold text-blue-900">گسترش شبکه نمایندگی</h3>
+                            <span class="bg-blue-100 text-blue-800 px-3 py-1 rounded-full text-sm font-medium">1375</span>
+                        </div>
+                        <p class="text-gray-600">
+                            در سال 1375 با گسترش شبکه نمایندگی‌ها به 15 استان کشور، بیمه آرمان به یکی از شرکت‌های پیشرو در صنعت بیمه تبدیل شد.
+                        </p>
+                    </div>
+                </div>
+                
+                <div class="timeline-item mb-12">
+                    <div class="timeline-dot"></div>
+                    <div class="bg-blue-50 p-6 rounded-xl">
+                        <div class="flex justify-between items-start mb-2">
+                            <h3 class="text-xl font-bold text-blue-900">رتبه اول صنعت بیمه</h3>
+                            <span class="bg-blue-100 text-blue-800 px-3 py-1 rounded-full text-sm font-medium">1385</span>
+                        </div>
+                        <p class="text-gray-600">
+                            در سال 1385 بیمه آرمان برای اولین بار به عنوان شرکت برتر صنعت بیمه از سوی سازمان بیمه مرکزی معرفی شد.
+                        </p>
+                    </div>
+                </div>
+                
+                <div class="timeline-item mb-12">
+                    <div class="timeline-dot"></div>
+                    <div class="bg-blue-50 p-6 rounded-xl">
+                        <div class="flex justify-between items-start mb-2">
+                            <h3 class="text-xl font-bold text-blue-900">راه‌اندازی سامانه آنلاین</h3>
+                            <span class="bg-blue-100 text-blue-800 px-3 py-1 rounded-full text-sm font-medium">1395</span>
+                        </div>
+                        <p class="text-gray-600">
+                            در سال 1395 با راه‌اندازی سامانه جامع بیمه آنلاین، بیمه آرمان به اولین ارائه‌دهنده خدمات بیمه دیجیتال در کشور تبدیل شد.
+                        </p>
+                    </div>
+                </div>
+                
+                <div class="timeline-item">
+                    <div class="timeline-dot"></div>
+                    <div class="bg-blue-50 p-6 rounded-xl">
+                        <div class="flex justify-between items-start mb-2">
+                            <h3 class="text-xl font-bold text-blue-900">توسعه بین‌المللی</h3>
+                            <span class="bg-blue-100 text-blue-800 px-3 py-1 rounded-full text-sm font-medium">1402</span>
+                        </div>
+                        <p class="text-gray-600">
+                            امروز بیمه آرمان با بیش از 1000 نمایندگی در سراسر کشور و فعالیت در 5 کشور منطقه، به یکی از بزرگ‌ترین شرکت‌های بیمه خاورمیانه تبدیل شده است.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- بخش آمار و ارقام -->
+    <section class="py-16 bg-blue-900 text-white">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-12">
+                <h2 class="text-3xl font-bold mb-4">بیمه آرمان در یک نگاه</h2>
+                <p class="text-blue-200 max-w-2xl mx-auto">برخی از دستاوردها و آمارهای کلیدی ما</p>
+            </div>
+            
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-6">
+                <div class="counter-item bg-blue-800 rounded-xl p-6 text-center">
+                    <div class="text-4xl font-bold mb-2" data-count="30">0</div>
+                    <div class="text-blue-200">سال تجربه</div>
+                </div>
+                
+                <div class="counter-item bg-blue-800 rounded-xl p-6 text-center">
+                    <div class="text-4xl font-bold mb-2" data-count="1000">0</div>
+                    <div class="text-blue-200">نمایندگی فعال</div>
+                </div>
+                
+                <div class="counter-item bg-blue-800 rounded-xl p-6 text-center">
+                    <div class="text-4xl font-bold mb-2" data-count="500">0+</div>
+                    <div class="text-blue-200">هزار مشتری</div>
+                </div>
+                
+                <div class="counter-item bg-blue-800 rounded-xl p-6 text-center">
+                    <div class="text-4xl font-bold mb-2" data-count="150">0</div>
+                    <div class="text-blue-200">نوع پوشش بیمه</div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- بخش تیم مدیریت -->
+    <section class="py-16 bg-white">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-12">
+                <h2 class="text-3xl font-bold text-blue-900 mb-4">تیم مدیریت ارشد</h2>
+                <p class="text-gray-600 max-w-2xl mx-auto">متخصصان با تجربه ای که بیمه آرمان را هدایت می‌کنند</p>
+            </div>
+            
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
+                <div class="team-card bg-white rounded-xl overflow-hidden shadow-md relative">
+                    <div class="relative overflow-hidden">
+                        <img src="img/poster 2.png" alt="مدیرعامل" class="w-full h-64 object-cover">
+                        <div class="team-overlay absolute inset-0 bg-gradient-to-t from-black to-transparent flex items-end p-6">
+                            <div>
+                                <div class="flex space-x-2 mb-3">
+                                    <a href="#" class="bg-blue-600 w-8 h-8 rounded-full flex items-center justify-center text-white">
+                                        <i class="fab fa-linkedin-in text-sm"></i>
+                                    </a>
+                                    <a href="#" class="bg-blue-400 w-8 h-8 rounded-full flex items-center justify-center text-white">
+                                        <i class="fab fa-twitter text-sm"></i>
+                                    </a>
+                                </div>
+                                <p class="text-white text-sm">
+                                    بیش از 25 سال سابقه اجرایی در صنعت بیمه و مالی
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="p-4">
+                        <h3 class="font-bold text-lg text-blue-900">دکتر محمد رضایی</h3>
+                        <p class="text-gray-600">مدیرعامل</p>
+                    </div>
+                </div>
+                
+                <div class="team-card bg-white rounded-xl overflow-hidden shadow-md relative">
+                    <div class="relative overflow-hidden">
+                        <img src="img/poster.png" alt="معاون مالی" class="w-full h-64 object-cover">
+                        <div class="team-overlay absolute inset-0 bg-gradient-to-t from-black to-transparent flex items-end p-6">
+                            <div>
+                                <div class="flex space-x-2 mb-3">
+                                    <a href="#" class="bg-blue-600 w-8 h-8 rounded-full flex items-center justify-center text-white">
+                                        <i class="fab fa-linkedin-in text-sm"></i>
+                                    </a>
+                                    <a href="#" class="bg-blue-400 w-8 h-8 rounded-full flex items-center justify-center text-white">
+                                        <i class="fab fa-twitter text-sm"></i>
+                                    </a>
+                                </div>
+                                <p class="text-white text-sm">
+                                    کارشناس ارشد مدیریت مالی و تحلیلگر بازارهای سرمایه
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="p-4">
+                        <h3 class="font-bold text-lg text-blue-900">نسرین محمدی</h3>
+                        <p class="text-gray-600">معاون مالی و اقتصادی</p>
+                    </div>
+                </div>
+                
+                <div class="team-card bg-white rounded-xl overflow-hidden shadow-md relative">
+                    <div class="relative overflow-hidden">
+                        <img src="img/poster 2.png" alt="معاون فنی" class="w-full h-64 object-cover">
+                        <div class="team-overlay absolute inset-0 bg-gradient-to-t from-black to-transparent flex items-end p-6">
+                            <div>
+                                <div class="flex space-x-2 mb-3">
+                                    <a href="#" class="bg-blue-600 w-8 h-8 rounded-full flex items-center justify-center text-white">
+                                        <i class="fab fa-linkedin-in text-sm"></i>
+                                    </a>
+                                    <a href="#" class="bg-blue-400 w-8 h-8 rounded-full flex items-center justify-center text-white">
+                                        <i class="fab fa-twitter text-sm"></i>
+                                    </a>
+                                </div>
+                                <p class="text-white text-sm">
+                                    متخصص بیمه با 18 سال سابقه در طراحی محصولات بیمه‌ای
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="p-4">
+                        <h3 class="font-bold text-lg text-blue-900">علیرضا حسینی</h3>
+                        <p class="text-gray-600">معاون فنی و بیمه‌ای</p>
+                    </div>
+                </div>
+                
+                <div class="team-card bg-white rounded-xl overflow-hidden shadow-md relative">
+                    <div class="relative overflow-hidden">
+                        <img src="img/poster.png" alt="معاون بازاریابی" class="w-full h-64 object-cover">
+                        <div class="team-overlay absolute inset-0 bg-gradient-to-t from-black to-transparent flex items-end p-6">
+                            <div>
+                                <div class="flex space-x-2 mb-3">
+                                    <a href="#" class="bg-blue-600 w-8 h-8 rounded-full flex items-center justify-center text-white">
+                                        <i class="fab fa-linkedin-in text-sm"></i>
+                                    </a>
+                                    <a href="#" class="bg-blue-400 w-8 h-8 rounded-full flex items-center justify-center text-white">
+                                        <i class="fab fa-twitter text-sm"></i>
+                                    </a>
+                                </div>
+                                <p class="text-white text-sm">
+                                    متخصص بازاریابی دیجیتال و استراتژی‌های مشتری محور
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="p-4">
+                        <h3 class="font-bold text-lg text-blue-900">فاطمه کریمی</h3>
+                        <p class="text-gray-600">معاون بازاریابی و فروش</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- بخش جوایز و افتخارات -->
+    <section class="py-16 bg-gray-50">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-12">
+                <h2 class="text-3xl font-bold text-blue-900 mb-4">جوایز و افتخارات</h2>
+                <p class="text-gray-600 max-w-2xl mx-auto">تایید کیفیت خدمات ما توسط مراجع معتبر</p>
+            </div>
+            
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-6">
+                <div class="bg-white p-8 rounded-xl shadow-sm flex flex-col items-center">
+                    <img src="img/poster 2.png" alt="جایزه کیفیت" class="h-16 mb-4">
+                    <h3 class="font-bold text-blue-900 text-center">جایزه کیفیت خدمات</h3>
+                    <p class="text-gray-600 text-sm text-center">سازمان بیمه مرکزی - 1401</p>
+                </div>
+                
+                <div class="bg-white p-8 rounded-xl shadow-sm flex flex-col items-center">
+                    <img src="img/poster.png" alt="جایزه نوآوری" class="h-16 mb-4">
+                    <h3 class="font-bold text-blue-900 text-center">جایزه نوآوری در بیمه</h3>
+                    <p class="text-gray-600 text-sm text-center">نمایشگاه بیمه ایران - 1400</p>
+                </div>
+                
+                <div class="bg-white p-8 rounded-xl shadow-sm flex flex-col items-center">
+                    <img src="img/poster 2.png" alt="جایزه رضایت مشتری" class="h-16 mb-4">
+                    <h3 class="font-bold text-blue-900 text-center">رتبه اول رضایت مشتری</h3>
+                    <p class="text-gray-600 text-sm text-center">موسسه مطالعاتی آمار - 1399</p>
+                </div>
+                
+                <div class="bg-white p-8 rounded-xl shadow-sm flex flex-col items-center">
+                    <img src="img/poster.png" alt="جایزه مسئولیت اجتماعی" class="h-16 mb-4">
+                    <h3 class="font-bold text-blue-900 text-center">مسئولیت اجتماعی شرکتی</h3>
+                    <p class="text-gray-600 text-sm text-center">وزارت تعاون - 1398</p>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- بخش مشتریان ما -->
+    <section class="py-16 bg-white">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-12">
+                <h2 class="text-3xl font-bold text-blue-900 mb-4">مشتریان ما</h2>
+                <p class="text-gray-600 max-w-2xl mx-auto">برخی از سازمان‌هایی که به ما اعتماد کرده‌اند</p>
+            </div>
+            
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-8">
+                <div class="bg-gray-50 p-8 rounded-xl flex items-center justify-center">
+                    <img src="img/poster 2.png" alt="شرکت نفت" class="h-12 opacity-70 hover:opacity-100 transition duration-300">
+                </div>
+                <div class="bg-gray-50 p-8 rounded-xl flex items-center justify-center">
+                    <img src="img/poster.png" alt="بانک ملی" class="h-12 opacity-70 hover:opacity-100 transition duration-300">
+                </div>
+                <div class="bg-gray-50 p-8 rounded-xl flex items-center justify-center">
+                    <img src="img/poster 2.png" alt="ایران خودرو" class="h-12 opacity-70 hover:opacity-100 transition duration-300">
+                </div>
+                <div class="bg-gray-50 p-8 rounded-xl flex items-center justify-center">
+                    <img src="img/poster.png" alt="فولاد مبارکه" class="h-12 opacity-70 hover:opacity-100 transition duration-300">
+                </div>
+                <div class="bg-gray-50 p-8 rounded-xl flex items-center justify-center">
+                    <img src="img/poster.png" alt="هواپیمایی ایران" class="h-12 opacity-70 hover:opacity-100 transition duration-300">
+                </div>
+                <div class="bg-gray-50 p-8 rounded-xl flex items-center justify-center">
+                    <img src="img/poster 2.png" alt="شرکت مخابرات" class="h-12 opacity-70 hover:opacity-100 transition duration-300">
+                </div>
+                <div class="bg-gray-50 p-8 rounded-xl flex items-center justify-center">
+                    <img src="img/poster.png" alt="دانشگاه تهران" class="h-12 opacity-70 hover:opacity-100 transition duration-300">
+                </div>
+                <div class="bg-gray-50 p-8 rounded-xl flex items-center justify-center">
+                    <img src="img/poster 2.png" alt="شرکت دارویی" class="h-12 opacity-70 hover:opacity-100 transition duration-300">
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- بخش دعوت به اقدام -->
+    <section class="py-16 bg-blue-900 text-white">
+        <div class="container mx-auto px-4">
+            <div class="max-w-4xl mx-auto text-center">
+                <h2 class="text-3xl font-bold mb-6">آماده دریافت خدمات بیمه‌ای هستید؟</h2>
+                <p class="text-xl mb-8 text-blue-200">همین حالا می‌توانید بیمه مورد نظر خود را به صورت آنلاین خریداری کنید یا با کارشناسان ما مشورت نمایید</p>
+                <div class="flex flex-col sm:flex-row justify-center space-y-3 sm:space-y-0 sm:space-x-3 sm:space-x-reverse">
+                    <a href="#" class="bg-white text-blue-900 hover:bg-gray-100 px-8 py-3 rounded-lg font-bold text-center transition duration-300">
+                        شروع فرآیند خرید
+                        <i class="fas fa-arrow-left mr-2"></i>
+                    </a>
+                    <a href="tel:02191000000" class="bg-transparent border-2 border-white hover:bg-white hover:text-blue-900 px-8 py-3 rounded-lg font-bold text-center transition duration-300">
+                        تماس با کارشناس
+                        <i class="fas fa-phone-alt mr-2"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- فوتر -->
+    <footer class="bg-blue-900 text-white pt-16 pb-8">
+        <div class="container mx-auto px-4">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 mb-12">
+                <div>
+                    <h3 class="text-xl font-bold mb-6">بیمه آرمان</h3>
+                    <p class="text-blue-200 mb-4">با بیش از 30 سال تجربه در صنعت بیمه، ما متعهد به ارائه بهترین خدمات و پوشش‌های بیمه‌ای به مشتریان خود هستیم.</p>
+                    <div class="flex space-x-4 space-x-reverse">
+                        <a href="#" class="bg-blue-800 w-10 h-10 rounded-full flex items-center justify-center hover:bg-blue-700 transition duration-300">
+                            <i class="fab fa-instagram"></i>
+                        </a>
+                        <a href="#" class="bg-blue-800 w-10 h-10 rounded-full flex items-center justify-center hover:bg-blue-700 transition duration-300">
+                            <i class="fab fa-telegram"></i>
+                        </a>
+                        <a href="#" class="bg-blue-800 w-10 h-10 rounded-full flex items-center justify-center hover:bg-blue-700 transition duration-300">
+                            <i class="fab fa-linkedin"></i>
+                        </a>
+                        <a href="#" class="bg-blue-800 w-10 h-10 rounded-full flex items-center justify-center hover:bg-blue-700 transition duration-300">
+                            <i class="fab fa-twitter"></i>
+                        </a>
+                    </div>
+                </div>
+                
+                <div>
+                    <h3 class="text-xl font-bold mb-6">لینک‌های سریع</h3>
+                    <ul class="space-y-3">
+                        <li><a href="#" class="text-blue-200 hover:text-white transition duration-300">صفحه اصلی</a></li>
+                        <li><a href="#" class="text-blue-200 hover:text-white transition duration-300">خدمات بیمه</a></li>
+                        <li><a href="#" class="text-blue-200 hover:text-white transition duration-300">محاسبه گر آنلاین</a></li>
+                        <li><a href="#" class="text-blue-200 hover:text-white transition duration-300">مقالات</a></li>
+                        <li><a href="#" class="text-blue-200 hover:text-white transition duration-300">درباره ما</a></li>
+                        <li><a href="#" class="text-blue-200 hover:text-white transition duration-300">تماس با ما</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h3 class="text-xl font-bold mb-6">خدمات بیمه‌ای</h3>
+                    <ul class="space-y-3">
+                        <li><a href="#" class="text-blue-200 hover:text-white transition duration-300">بیمه شخص ثالث</a></li>
+                        <li><a href="#" class="text-blue-200 hover:text-white transition duration-300">بیمه بدنه</a></li>
+                        <li><a href="#" class="text-blue-200 hover:text-white transition duration-300">بیمه عمر</a></li>
+                        <li><a href="#" class="text-blue-200 hover:text-white transition duration-300">بیمه درمان</a></li>
+                        <li><a href="#" class="text-blue-200 hover:text-white transition duration-300">بیمه مسکن</a></li>
+                        <li><a href="#" class="text-blue-200 hover:text-white transition duration-300">بیمه آتش‌سوزی</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h3 class="text-xl font-bold mb-6">تماس با ما</h3>
+                    <ul class="space-y-3">
+                        <li class="flex items-start">
+                            <i class="fas fa-map-marker-alt mt-1 ml-2 text-blue-200"></i>
+                            <span class="text-blue-200">تهران، خیابان ولیعصر، پلاک 120</span>
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fas fa-phone-alt mt-1 ml-2 text-blue-200"></i>
+                            <span class="text-blue-200">021-91000000</span>
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fas fa-envelope mt-1 ml-2 text-blue-200"></i>
+                            <span class="text-blue-200">info@arman-insurance.com</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="border-t border-blue-800 pt-8 flex flex-col md:flex-row justify-between items-center">
+                <p class="text-blue-200 mb-4 md:mb-0">© 2023 شرکت بیمه آرمان. تمام حقوق محفوظ است.</p>
+                <div class="flex space-x-6 space-x-reverse">
+                    <a href="#" class="text-blue-200 hover:text-white transition duration-300">حریم خصوصی</a>
+                    <a href="#" class="text-blue-200 hover:text-white transition duration-300">قوانین و مقررات</a>
+                    <a href="#" class="text-blue-200 hover:text-white transition duration-300">سوالات متداول</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+    
+    <!-- دکمه بازگشت به بالا -->
+    <div id="backToTop" class="back-to-top">
+        <i class="fas fa-arrow-up"></i>
+    </div>
+    
+    <script>
+        // اسکریپت برای شمارنده‌ها
+        const counters = document.querySelectorAll('[data-count]');
+        const speed = 200;
+        
+        function animateCounters() {
+            counters.forEach(counter => {
+                const target = +counter.getAttribute('data-count');
+                const count = +counter.innerText;
+                const increment = target / speed;
+                
+                if(count < target) {
+                    counter.innerText = Math.ceil(count + increment);
+                    setTimeout(animateCounters, 1);
+                } else {
+                    counter.innerText = target;
+                }
+            });
+        }
+        
+        // فعال کردن شمارنده‌ها هنگام اسکرول به بخش مربوطه
+        let counted = false;
+        
+        window.addEventListener('scroll', () => {
+            const statsSection = document.querySelector('section.bg-blue-900');
+            const statsPosition = statsSection.getBoundingClientRect().top;
+            const screenPosition = window.innerHeight / 1.3;
+            
+            if(statsPosition < screenPosition && !counted) {
+                animateCounters();
+                counted = true;
+            }
+            
+            // دکمه بازگشت به بالا
+            if (window.pageYOffset > 300) {
+                document.getElementById('backToTop').classList.add('active');
+            } else {
+                document.getElementById('backToTop').classList.remove('active');
+            }
+        });
+        
+        // اسکریپت برای دکمه بازگشت به بالا
+        document.getElementById('backToTop').addEventListener('click', () => {
+            window.scrollTo({
+                top: 0,
+                behavior: 'smooth'
+            });
+        });
+        
+        // اسکریپت برای منوی موبایل
+        document.getElementById('mobileMenuButton').addEventListener('click', () => {
+            // اینجا می‌توانید کد مربوط به باز کردن منوی موبایل را اضافه کنید
+            alert('منوی موبایل باز می‌شود');
+        });
+    </script>
+</body>
+</html>
